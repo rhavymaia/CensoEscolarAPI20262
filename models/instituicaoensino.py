@@ -1,8 +1,50 @@
 from marshmallow import Schema, fields, validate
 from datetime import datetime
+from typing import Optional
+
+from sqlalchemy import String, CHAR, Integer, DateTime, func
+from sqlalchemy.orm import Mapped, mapped_column
+
+from helpers.database import db
 
 
-class InstituicaoEnsino:
+class InstituicaoEnsino(db.Model):
+
+    __tablename__ = "tb_instituicao_ensino"
+
+    id: Mapped[int] = mapped_column(
+        "id", Integer, primary_key=True, autoincrement=True)
+    no_entidade: Mapped[str] = mapped_column(
+        "no_entidade", String(255), nullable=False)
+    co_entidade: Mapped[str] = mapped_column(
+        "co_entidade", String(20), nullable=False)
+    no_uf: Mapped[str] = mapped_column("no_uf", String(255), nullable=False)
+    sg_uf: Mapped[str] = mapped_column("sg_uf", CHAR(2), nullable=False)
+    co_uf: Mapped[int] = mapped_column("co_uf", Integer, nullable=False)
+    no_municipio: Mapped[str] = mapped_column(
+        "no_municipio", String(255), nullable=False)
+    co_municipio: Mapped[int] = mapped_column(
+        "co_municipio", Integer, nullable=False)
+    nu_ano_censo: Mapped[int] = mapped_column(
+        "nu_ano_censo", Integer, nullable=False)
+    qt_mat_bas: Mapped[int] = mapped_column(
+        "qt_mat_bas", Integer, nullable=False)
+    qt_mat_inf: Mapped[int] = mapped_column(
+        "qt_mat_inf", Integer, nullable=False)
+    qt_mat_fund: Mapped[int] = mapped_column(
+        "qt_mat_fund", Integer, nullable=False)
+    qt_mat_med: Mapped[int] = mapped_column(
+        "qt_mat_med", Integer, nullable=False)
+    qt_mat_prof: Mapped[int] = mapped_column(
+        "qt_mat_prof", Integer, nullable=False)
+    qt_mat_eja: Mapped[int] = mapped_column(
+        "qt_mat_eja", Integer, nullable=False)
+    qt_mat_esp: Mapped[int] = mapped_column(
+        "qt_mat_esp", Integer, nullable=False)
+    created: Mapped[datetime] = mapped_column(
+        "created_at", DateTime, nullable=False, server_default=func.current_timestamp())
+    deleted_at: Mapped[Optional[datetime]] = mapped_column(
+        "deleted_at", DateTime, nullable=True)
 
     def __init__(
         self,
@@ -22,7 +64,8 @@ class InstituicaoEnsino:
         qt_mat_eja,
         qt_mat_esp,
         id=None,
-        created=None
+        created=None,
+        deleted_at=None
     ):
         self.id = id
         self.no_entidade = no_entidade
@@ -43,6 +86,7 @@ class InstituicaoEnsino:
         if isinstance(created, str):
             created = datetime.fromisoformat(created)
         self.created = created
+        self.deleted_at = deleted_at
 
 
 class InstituicaoEnsinoCompactoSchema(Schema):

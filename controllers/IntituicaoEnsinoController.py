@@ -1,5 +1,5 @@
 from flask import request
-from psycopg2 import Error as DatabaseError
+from sqlalchemy.exc import SQLAlchemyError as DatabaseError
 from marshmallow import ValidationError
 from flask_restful import Resource
 
