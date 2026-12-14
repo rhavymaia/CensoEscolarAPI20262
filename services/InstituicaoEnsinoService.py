@@ -4,11 +4,14 @@ from helpers.logger import logger
 
 from models.paginacao import PAGE_DEFAULT, PER_PAGE_DEFAULT
 from repositories.InstituicaoEnsinoRepository import InstituicaoEnsinoRepository
+from repositories.LocalidadeRepository import LocalidadeRepository
+from services.excecoes import NaoEncontradoError
 
 
 class InstituicaoEnsinoService():
     def __init__(self):
         self.instituicaoEnsinoRepository = InstituicaoEnsinoRepository()
+        self.localidadeRepository = LocalidadeRepository()
 
     def get_all(self, page=PAGE_DEFAULT, per_page=PER_PAGE_DEFAULT):
         offset = (page - 1) * per_page
@@ -41,3 +44,9 @@ class InstituicaoEnsinoService():
         if instituicao is None:
             return False
         return self.instituicaoEnsinoRepository.softDeleteInstituicao(id)
+
+    def get_indicadores(self, co_uf):
+        if self.localidadeRepository.getUfByCodigo(co_uf) is None:
+            raise NaoEncontradoError(f"UF {co_uf} não encontrada")
+        logger.info(f"Calculando indicadores de infraestrutura da UF {co_uf}")
+        return self.instituicaoEnsinoRepository.getIndicadoresPorUf(co_uf)
