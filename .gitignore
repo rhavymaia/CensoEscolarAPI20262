@@ -2,3 +2,7 @@ __pycache__/*
 *.pyc
 venv
 .env
+*.log
+*.db
+instace/
+temp
